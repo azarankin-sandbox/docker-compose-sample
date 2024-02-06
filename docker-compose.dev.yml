@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  react:
+    depends_on: 
+      - nodejs
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    volumes:
+      - ./frontend:/app
+    networks:
+      - some-network
+#  react-test:
+#    depends_on: 
+#      - react
+#    image: DOCKERPOC-react
+#    volumes:
+#      - ./frontend:/app
+#    command: npm test
+#    networks:
+#      - some-network
+#   
+  nodejs:
+    depends_on: 
+      - mongodb
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    environment:
+      DB_URL: mongodb://mongodb/opteamonitor
+    command: npm start
+    networks:
+      - some-network
+  mongodb:
+    #image: mongo:4.0.28-xenial
+    build: 
+      context: ./database
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - 27018:27017
+#-27018:27017 #hide extern port
+    volumes:
+      - ./database-backup:/data/db
+    networks:
+      - some-network
+
+networks:
+  some-network:
+    driver: bridge
+#volumes:
+#  db-volume:

@@ -1,0 +1,22 @@
+backend:        (  http://localhost:5000/  )
+---------
+npm init -y
+set script "start": "node .",
+npm i express mongoose cors dotenv axios
+npm i -D nodemon
+add file wait-for
+docker build -t backend .
+docker run --name backend -d -p 5000:5000 backend
+docker logs backend
+
+frontend:   (  http://localhost:3000/  )
+---------
+npx create-react-app frontend
+npm i
+docker build -t frontend .
+docker run --name frontend -d -p 3000:3000 frontend
+
+
+compose:
+--------
+docker-compose up --build
